@@ -291,6 +291,7 @@ body {
 }
 .cadeau-emoji { font-size: 1.7rem; }
 .cadeau-bandeau { text-align: center; margin: 0 0 1.5rem; }
+.horaires-exception { font-weight: 600; color: var(--terre); margin-top: 0.75rem; }
 .footer-cadeau { color: #f3c34e; font-weight: 700; text-decoration: none; }
 .footer-cadeau:hover { text-decoration: underline; }
 

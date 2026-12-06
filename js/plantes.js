@@ -26,6 +26,10 @@ const INFO_BOUTIQUE = {
     "Samedi":   { texte: "Fermé", ferme: true },
     "Dimanche": { texte: "Fermé", ferme: true },
   },
+  exceptions: {
+    "2026-12-24": { texte: "9h – 12h", ferme: false },
+    "2026-12-25": { texte: "Fermé", ferme: true },
+  },
 };
 
 const PLANTES = [

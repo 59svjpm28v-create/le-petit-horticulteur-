@@ -41,6 +41,13 @@ function initFiltres() {
 }
 
 function initInfosBoutique() {
+  const exceptions = INFO_BOUTIQUE.exceptions || {};
+  const maintenant = new Date();
+  const cleJour = maintenant.getFullYear() + "-" +
+    String(maintenant.getMonth() + 1).padStart(2, "0") + "-" +
+    String(maintenant.getDate()).padStart(2, "0");
+  const exception = exceptions[cleJour];
+
   const liensTel = document.querySelectorAll('a[href="tel:+33000000000"]');
   if (INFO_BOUTIQUE.telephone) {
     liensTel.forEach(function (a) {
@@ -51,8 +58,14 @@ function initInfosBoutique() {
 
   const annonces = document.querySelectorAll(".annonce");
   if (INFO_BOUTIQUE.annonce) {
+    let texteAnnonce = INFO_BOUTIQUE.annonce;
+    if (exception) {
+      texteAnnonce = exception.ferme
+        ? "🚫 Fermé exceptionnellement aujourd'hui."
+        : "⏰ Ouverture exceptionnelle aujourd'hui : " + exception.texte + ".";
+    }
     annonces.forEach(function (el) {
-      el.textContent = INFO_BOUTIQUE.annonce;
+      el.textContent = texteAnnonce;
       el.hidden = false;
     });
   }
@@ -71,7 +84,11 @@ function initInfosBoutique() {
     }
   }
 
-  const h = INFO_BOUTIQUE.horaires;
+  const h = Object.assign({}, INFO_BOUTIQUE.horaires);
+  if (exception) {
+    const nomsJours = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+    h[nomsJours[maintenant.getDay()]] = { texte: exception.texte, ferme: exception.ferme };
+  }
   const table = document.getElementById("table-horaires");
   if (table) {
     table.tBodies[0].innerHTML = Object.keys(h).map(function (jour) {
@@ -89,6 +106,21 @@ function initInfosBoutique() {
     } else {
       footerH.textContent = "Actuellement fermé — réouverture au printemps !";
     }
+  }
+
+  const noteExceptions = document.getElementById("horaires-exception");
+  if (noteExceptions && Object.keys(exceptions).length) {
+    const nomsJours = ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"];
+    const lignes = Object.keys(exceptions).sort().map(function (cle) {
+      const date = new Date(cle + "T12:00:00");
+      const jour = nomsJours[date.getDay()].toLowerCase();
+      const dateLisible = jour + " " + date.getDate() + " " +
+        date.toLocaleDateString("fr-FR", { month: "long", year: "numeric" });
+      const exc = exceptions[cle];
+      return (exc.ferme ? " fermé" : " ouvert de " + exc.texte) + " le " + dateLisible;
+    });
+    noteExceptions.textContent = "⚠️ Exceptionnel :" + lignes.join(" ; ") + ".";
+    noteExceptions.hidden = false;
   }
 
   const annee = document.getElementById("annee");
