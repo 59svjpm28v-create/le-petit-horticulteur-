@@ -290,6 +290,7 @@ body {
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
 }
 .cadeau-emoji { font-size: 1.7rem; }
+.cadeau-bandeau { text-align: center; margin: 0 0 1.5rem; }
 .footer-cadeau { color: #f3c34e; font-weight: 700; text-decoration: none; }
 .footer-cadeau:hover { text-decoration: underline; }
 
